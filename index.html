@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏎️</text></svg>">
+  <title>小油坑 3DGS 光追跑山｜Xiaoyoukeng 0–509m</title>
+  <script type="module" crossorigin src="./assets/index-NfFr3n-v.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BcgIBVzd.css">
+</head>
+<body>
+  <canvas id="app"></canvas>
+
+  <div id="loading">
+    <div class="loader-card">
+      <div class="loader-title">小油坑 3DGS 光追跑山</div>
+      <div class="loader-sub">5090 Blender OptiX → 3D Gaussian Splatting (1.57M splats)</div>
+      <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+      <div id="progress-text" class="progress-text">正在載入 3DGS 光追場景 (29.7 MB)...</div>
+    </div>
+  </div>
+
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="badge title-badge">
+        <span class="dot"></span>
+        <span>小油坑 3DGS 光追版</span>
+        <span id="fps-label" class="muted">-- FPS</span>
+      </div>
+      <div class="controls-bar">
+        <button id="btn-cam" class="hud-btn" title="切換視角 (C)">視角：引擎蓋</button>
+        <button id="btn-audio" class="hud-btn" title="引擎音效 (M)">音效：關</button>
+        <button id="btn-reset" class="hud-btn" title="回起點 (R)">重置</button>
+      </div>
+    </div>
+
+    <div class="warp-bar">
+      <button class="warp-btn" data-dist="10">0m 起點</button>
+      <button class="warp-btn" data-dist="105">105m 竹林彎</button>
+      <button class="warp-btn" data-dist="248">248m 小油坑橋</button>
+      <button class="warp-btn" data-dist="390">390m 橋後右彎</button>
+    </div>
+
+    <div class="hud-bottom">
+      <div class="route-box">
+        <div class="route-labels">
+          <span>台2甲・小油坑段</span>
+          <span id="dist-label">0 m / 509 m</span>
+        </div>
+        <div class="route-track"><div id="route-fill" class="route-fill"></div></div>
+        <div id="gamepad-label" class="hint-text">WASD / 方向鍵駕駛 · Space 手煞 · C 切視角 · 支援手把 (自動排除 vJoy)</div>
+      </div>
+
+      <div class="speed-box">
+        <div class="gear-pill" id="gear-label">N</div>
+        <div class="speed-num" id="speed-label">0</div>
+        <div class="speed-unit">KM/H</div>
+      </div>
+    </div>
+
+    <div id="touch-controls" class="touch-controls">
+      <div class="touch-left">
+        <button id="t-left" class="t-btn">◀</button>
+        <button id="t-right" class="t-btn">▶</button>
+      </div>
+      <div class="touch-right">
+        <button id="t-brake" class="t-btn t-brake">煞車</button>
+        <button id="t-gas" class="t-btn t-gas">油門</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
